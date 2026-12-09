@@ -1,128 +1,108 @@
 /* Задача 1
-const formatName = function(name) {
-    name = name.trim().toLowerCase().replace(/[A-Za-z]/, char => char.toUpperCase());
-    return name
+function getUnique(arr) {
+    const uniqueArr = new Set(arr)
+
+    return [...uniqueArr]
 }
 
 
-console.log(formatName("   aRtEm   "))
+console.log(getUnique([1,2,3,3,2,1,2,3]))
 */
-
-
 
 /* Задача 2
-const maskCard = function(cardNumber) {
-    return "*".repeat(cardNumber.length - 4) + cardNumber.slice(-4)
+function countWords(words) {
+    const result = new Map()
+    for (word of words) {
+        if (result.has(word) === false) {
+            result.set(word, 1)
+        } else {
+            result.set(word, result.get(word) + 1)
+        }
+    }
+
+    return result
 }
 
-console.log(maskCard("1234567812345678"))
-*/
 
+console.log(countWords(["js", "html", "js", "css", "js", "html"]))
+*/
 
 
 /* Задача 3
-const createSlug = function(title) {
-    title = title.trim().toLowerCase().replaceAll(" ", "-")
-    return title
+function hasDuplicates(arr) {
+    const uniqueArr = new Set(arr)
+
+    if (arr.length === uniqueArr.size) {
+        return false
+    } else {
+        return true
+    }
 }
 
-console.log(createSlug("JavaScript Methods"))
+console.log(hasDuplicates([1,2,3,1]))
 */
-
 
 
 /* Задача 4
-const getDomain = function(email) {
-    const index = email.indexOf("@")
-    return email.slice(index + 1)
+function getIntersection(arr1, arr2) {
+    return new Set(arr1.filter(elem => arr2.includes(elem)))
 }
 
-console.log(getDomain("user@gmail.com"))
+
+console.log(getIntersection([1,1,2,3,4,4,5], [1,2,2,8,9,4,4]))
 */
 
 
+/* Задача 5 Я знаю что это неправильное решение
+const groupByRole = (users) =>{
+    const result = new Map(users.reduce((acc, user) => {
+        let foundKey = false
 
-
-/* Задача 5
-const isValidPirce = function(value) {
-    value = Number(value)
-    if (value != NaN && Number.isFinite(value) === true && value >= 0) {
-        return true
-    } else {
-        return false
-    }
-}
-
-console.log(isValidPirce(99.99))
-*/
-
-
-
-/* Задача 6
-const truncateText = function(text, maxLength) {
-    if (text.length <= maxLength) {
-        return text
-    } else {
-        text = text.slice(0, maxLength) + "..."
-        return text
-    }
-}
-
-console.log(truncateText("JavaScript is awesome", 10))
-*/
-
-
-
-
-/* Задача 7
-const splitPrice = function(price) {
-    price = String(price)
-    const index = price.indexOf(".")
-
-    if (price !== NaN) {
-        const num = {
-            integer: 0,
-            fraction: 0
-        }
-        
-        if (index === -1) {
-            num.integer = price
-            num.fraction = "0"
-        } else {
-            num.integer = price.slice(0, index)
-            num.fraction = price.slice(index+1)
-        }
-        
-    
-        return num
-    } else {
-        return "Ошибка, неправильный ввод"
-    }    
-}
-
-console.log(splitPrice("-1"))
-*/
-
-
-
-
-const formatNumber = function(number) {
-    if (number <= 999) {
-        return "Число маленькое"
-    } else {
-        number = String(number)
-        let newNumber = number.slice(0, 1) + " " + number.slice(1)
-
-        for (let i = 2; i < number.length; i += 3) {
-            if (i + 3 <= number.length) {
-                newNumber = newNumber.slice(0, i + 3) + " " + newNumber.slice(i + 3)
-            } else {
+        for (const arr of acc) {
+            if (arr[0] === user.role) {
+                arr[1].push(user.name)
+                foundKey = true
                 break
             }
         }
 
-        return newNumber
-    }
+        if (foundKey === false) {
+            acc.push([user.role, [user.name]])
+        }
+
+        return acc
+    }, []))
+
+    return result
 }
 
-console.log(formatNumber(10000))
+
+const users = [
+    {name: "Аня", role: "admin"},
+    {name: "Борис", role: "user"},
+    {name: "Вика", role: "admin"}
+]
+
+
+console.log(groupByRole(users))
+*/
+
+
+
+const invertMap = (map) => {
+    const result = new Map()
+
+    map.forEach((value, key) => {
+        if (result.has(value)) {
+            result.get(value).push(key)
+        } else {
+            result.set(value, [key])
+        }
+    }
+    );
+
+    return result
+}
+
+
+console.log(invertMap(new Map([["a", 1],["b",2],["c",1]])))
